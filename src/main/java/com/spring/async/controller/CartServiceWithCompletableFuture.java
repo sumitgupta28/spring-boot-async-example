@@ -6,6 +6,7 @@ import com.spring.async.completable.service.subservice.CompletableNotificationSe
 import com.spring.async.exception.OrderProcessingException;
 import com.spring.async.model.OrderRequest;
 import com.spring.async.model.OrderResponse;
+import io.swagger.v3.oas.annotations.Operation;
 import lombok.RequiredArgsConstructor;
 import org.slf4j.MDC;
 import org.springframework.http.HttpStatus;
@@ -44,6 +45,9 @@ public class CartServiceWithCompletableFuture {
     }
 
     @PostMapping(produces = MediaType.APPLICATION_JSON_VALUE, consumes = MediaType.APPLICATION_JSON_VALUE)
+    @Operation(
+            summary = "Card Order Process API - Calls Oder Processing API (CompletableFuture) in Sync and Notification and Order Fulfillment API in Async Mode"
+    )
     public ResponseEntity<OrderResponse> processOrder(@RequestBody OrderRequest orderRequest) {
 
         try {
